@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/lato/font.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=dashboard-user-20261214-18">
+    <link rel="stylesheet" href="/static/css/user-action-form.css?v=20261214-9">
+    <link rel="stylesheet" href="/static/css/first-problem.css?v=20261214-47">
+</head>
+<body>
+    {% set user_search_enabled = not show_action_form and tab in ["problems", "bookings", "equipment", "upvotes"] %}
+    <header class="account-banner">
+        <div class="account-banner-inner">
+            <section class="admin-profile" aria-label="User profile">
+                <div class="profile-heading">
+                    <div class="account-crumb">
+                        <span>My Account</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 451.846 451.847" style="enable-background:new 0 0 512 512" xml:space="preserve" class="right-arrow"><g><path d="M345.441 248.292 151.154 442.573c-12.359 12.365-32.397 12.365-44.75 0-12.354-12.354-12.354-32.391 0-44.744L278.318 225.92 106.409 54.017c-12.354-12.359-12.354-32.394 0-44.748 12.354-12.359 32.391-12.359 44.75 0l194.287 194.284c6.177 6.18 9.262 14.271 9.262 22.366 0 8.099-3.091 16.196-9.267 22.373" fill="#ffffff" opacity="1" data-original="#000000" class=""></path></g></svg>
+                    </div>
+                    <div class="profile-identity">
+                        <div class="profile-name-row">
+                            <h1 class="admin-name">{{ name }}</h1>
+                            <button class="edit-profile-button" type="button" aria-label="Edit user details" title="Edit user details" data-profile-dialog-open>
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="m15 5 4 4M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="banner-tools">
+                <a class="dashboard-logout" href="/logout">
+                    <span>Logout</span>
+                </a>
+                <div class="banner-search{% if not user_search_enabled %} is-locked{% endif %}" role="search">
+                    <input id="global-user-search" type="search" placeholder="{% if user_search_enabled %}What needs fixing?{% else %}Search works on the first four tabs{% endif %}" aria-label="Search dashboard"{% if not user_search_enabled %} disabled aria-disabled="true" title="Search is available on the first four dashboard tabs."{% endif %}>
+                    <button type="button" aria-label="Search"{% if not user_search_enabled %} disabled aria-disabled="true" title="Search is available on the first four dashboard tabs."{% endif %}>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8" stroke="black" stroke-width="2"></circle>
+                            <path d="m16 16 5 5" stroke="black" stroke-linecap="round" stroke-width="2"></path>
+                        </svg>
+                    </button>
+                </div>
+                <a class="first-problem-link" href="/user/first-problem">View first problem</a>
+            </div>
+        </div>
+    </header>
+    <main class="dashboard-panel{% if not show_action_form and tab in ['problems', 'upvotes', 'bookings', 'equipment'] and panel.records %} user-carousel-dashboard-panel{% endif %}{% if not show_action_form and tab == 'about' %} user-about-dashboard-panel{% endif %}" aria-label="User dashboard">
+        <nav class="dashboard-tabs account-section-nav" aria-label="User sections">
+            <a class="dashboard-tab{% if tab == 'problems' and not show_action_form %} active{% endif %}" href="/user/dashboard?tab=problems"{% if tab == 'problems' and not show_action_form %} aria-current="page"{% endif %}>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="problem-svg" aria-hidden="true"><g><path fill="#ff875c" d="M417.339 256C417.339 397.38 256 512 256 512 114.62 512 0 397.38 0 256S114.62 0 256 0c0 0 161.339 114.62 161.339 256"></path><path fill="#ff3d58" d="M512 256c0 141.38-114.62 256-256 256V0c141.38 0 256 114.62 256 256"></path><path fill="#ff3d58" d="M377.033 256C377.033 362.04 256 448 256 448c-106.04 0-192-85.96-192-192S149.96 64 256 64c0 0 121.033 85.96 121.033 192"></path><path fill="#e50057" d="M448 256c0 106.04-85.96 192-192 192V64c106.04 0 192 85.96 192 192"></path><path fill="#000000" d="M276.176 345.72c0 17.67-20.176 32-20.176 32-17.67 0-32-14.33-32-32s14.33-32 32-32c0 0 20.176 14.33 20.176 32M256 136.4l29.705 78.886L256 280.29h-32V136.4z"></path><g><path d="M288 345.72c0 17.67-14.33 32-32 32v-64c17.67 0 32 14.33 32 32M256 136.4h32v143.89h-32z" fill="#000000"></path></g></g></svg>
+                <span>Glitches</span>
+            </a>
+            <a class="dashboard-tab{% if tab == 'bookings' and not show_action_form %} active{% endif %}" href="/user/dashboard?tab=bookings"{% if tab == 'bookings' and not show_action_form %} aria-current="page"{% endif %}>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="Booking" aria-hidden="true"><g transform="matrix(1.1800000000000004,0,0,1.1800000000000004,-2.1600000000000055,-2.1600000000000055)"><linearGradient id="user-tab-booking-grad" x1="3.01" x2="20.99" y1="21.49" y2="3.51" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6d03a8"></stop><stop offset="1" stop-color="#fd60c4"></stop></linearGradient><path fill="url(#user-tab-booking-grad)" d="M2.25 20A1.76 1.76 0 0 0 4 21.75h16A1.76 1.76 0 0 0 21.75 20v-9.25H2.25zm6.22-5a.75.75 0 0 1 1.06 0L11 16.44 14.47 13a.75.75 0 0 1 1.06 1l-4 4a.75.75 0 0 1-1.06 0l-2-2a.75.75 0 0 1 0-1M21.75 5v4.25H2.25V5A1.76 1.76 0 0 1 4 3.25h1.25V3a.75.75 0 0 1 1.5 0v.25h4.5V3a.75.75 0 0 1 1.5 0v.25h4.5V3a.75.75 0 0 1 1.5 0v.25H20A1.76 1.76 0 0 1 21.75 5"></path></g></svg>
+                <span>My Spaces</span>
+            </a>
+            <a class="dashboard-tab{% if tab == 'equipment' and not show_action_form %} active{% endif %}" href="/user/dashboard?tab=equipment"{% if tab == 'equipment' and not show_action_form %} aria-current="page"{% endif %}>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="Show-equipment" aria-hidden="true"><g><path fill="#ff9645" d="M152 395.7c-9 18.08-27.63 42.36-46.5 56.69-22.82 17.4-55.5 12.36-72.5-10.78-12-16.38-20.37-30.69-25.81-42-12.92-25.88 37.6-50.61 64.34-61.84-5.44 34.42-.06 59.68 11.73 74.31 13.43-9.88 24.89-23 34.49-36.82a111 111 0 0 0 13.25-9.59z"></path><path fill="#f2702f" d="M71.53 337.77c-5.44 34.42-.06 59.68 11.73 74.31-54.87 40.23-104.5-4.69-72.39-108a388.8 388.8 0 0 1 66.31-126.5c30.1-38 56.58-56 56.58-56 5.53 17.42 10.87 34.73 15.58 51.71C105.82 226.53 78.55 293 71.53 337.77M152 395.7c-7.71 15.42-23.34 36.7-39.32 50.79A137.4 137.4 0 0 1 101.1 396a186.4 186.4 0 0 0 16.65-20.78 111 111 0 0 0 13.25-9.55z"></path><path fill="#dd4522" d="M149.34 173.26a380.3 380.3 0 0 0-42 63.62c-18.23-15.24-26.51-38.6-30.15-59.3 30.1-38 56.58-56 56.58-56 5.52 17.42 10.86 34.7 15.57 51.68"></path><path fill="#ff5148" d="M314.88 85.82c-13.34-5.22-8.24-3.24-22.25-8.66 0-.14 8.54-22.56-1.45-37.57-8.16-12.21-26-15.21-40.6-15.65-25.14-.8-37.64 5.18-38.89 11.43-1 5.12 2.74 13.11 11.47 21.73 9.25 9.14 24.06 19 44.6 26.83l-8.54 22.3C168.62 71.6 161.78-2.68 251.31.07 280 1 300.16 9.85 311.16 26.51c11.56 17.55 10.39 42.81 3.72 59.31"></path><path fill="#e82e3c" d="M223.18 57.1c9.24 9.14 24.06 19 44.59 26.83l-8.54 22.3c-23.11-8.83-41.9-20.82-54.41-33.88a142.6 142.6 0 0 1 18.36-15.25M314.88 85.82c-13.34-5.22-8.24-3.24-22.25-8.66 0-.31 11.19-29.17-6.95-43.49a152 152 0 0 1 29.17-.51c10.98 24.05.53 51.41.03 52.66"></path><path fill="#ff5148" d="M479 402.59c-36.27 71.17-293.3 159.78-350.26 60.11a45 45 0 0 1-2.9-6.26C109.72 355.08 117 247 133.76 121.55L382.13 37.6c20.66 6 57.67 20.11 73.67 34.6 35.06 31.73 44.55 288.49 23.2 330.39"></path><path fill="#e82e3c" d="M489.92 266.74c-11.64 18.86-27.05 37.46-47.15 51.3-62.64 43.2-206.77 48.06-216.56-62.83s-92.45-133.66-92.45-133.66l275.75-74.47c.23 0 31.76 12 46.29 25.12 20.2 18.25 31.89 111.06 34.12 194.54"></path><path fill="#ff5148" d="M490.3 281.34a142.2 142.2 0 0 0 14.93 45.83c12.57 23.93 7.7 81.92-35.69 114s-184.68 91.73-274 63.5"></path><path fill="#e82e3c" d="M233 482.9c-9.7 15.32-23.22 21.56-37.45 21.73-41.93-7.83-59.71-29.7-66.3-41.1a55.5 55.5 0 0 1-3.38-7.09C109.72 355.08 117 247 133.76 121.55c0 0 8.51 38.33 60.83 41.36s53 147 53 147-18.35-13.72-29.3 20.35S262.21 436.66 233 482.9"></path><path fill="#3c3c3b" d="M133.74 121.55s-3.64 49.59 92.17 55.36 201.36-79.09 201.36-79.09l-76.75-49.54z"></path><path fill="#ff9645" d="M420 312.57c-74.16 32.84-180 39.59-209.74-71.78-26.68-99.79-76.5-119.24-76.5-119.24C203.37 98 160 112.68 382.13 37.6c13.94-.42 28.41 5.36 29.06 5.36 25.63 8.81 61.46 32 78.3 93.2 28.4 103.19 2.81 144.36-69.49 176.41"></path><path fill="#ffba6e" d="M499 229.46c-12.62 20.28-33.56 35.49-62.75 49C365.4 311.35 264.38 318.1 236 206.71c-14.16-55.55-35.19-86.2-51.05-102.45L382.13 37.6s79.56-2.43 107.36 98.56c10.68 38.84 13.84 68.99 9.51 93.3"></path><path fill="#c41e32" d="M325.66 275.5c8.95 18.63 14.58 36.89 14.76 58.57a18.66 18.66 0 0 0 21.16 18.37c6.72 0 16.7-7.93 16.1-19.34-1.22-23-8.42-44.81-20.48-65.57zM432.84 241.69c8.41 17.51 18.56 33 22 52A15.59 15.59 0 0 0 478.42 304c.55 0 7.54-4.79 7.41-13.56-.37-24-10.25-39.51-26.45-60.83z"></path><path fill="#ff9645" d="m221.64 163.05-66-48.91c40.11-13.57 5.5-1.86 226.45-76.54 0 0 12.36-.37 29.05 5.36-224.99 55.84-189.5 120.09-189.5 120.09"></path></g></svg>
+                <span>AV Gears</span>
+            </a>
+            <a class="dashboard-tab{% if tab == 'upvotes' %} active{% endif %}" href="/user/dashboard?tab=upvotes"{% if tab == 'upvotes' %} aria-current="page"{% endif %}>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="show-problem-svg" aria-hidden="true"><g transform="matrix(1.3499999999999999,0,0,1.3499999999999999,-22.400000667571973,-21.924150657653747)"><path fill="#ff0000" d="M57.362 26.54 20.1 91.075a7.666 7.666 0 0 0 6.639 11.5h74.518a7.666 7.666 0 0 0 6.639-11.5L70.638 26.54a7.665 7.665 0 0 0-13.276 0"></path><g><rect width="9.638" height="29.377" x="59.181" y="46.444" rx="4.333" fill="#000000"></rect><circle cx="64" cy="87.428" r="4.819" fill="#000000"></circle></g><g><path d="M39.685 57.158a1.75 1.75 0 0 0 2.39-.641l1.525-2.635a1.75 1.75 0 0 0-3.032-1.75l-1.521 2.635a1.75 1.75 0 0 0 .638 2.391" fill="#000000"></path><path d="M109.413 90.2 72.154 25.665a9.416 9.416 0 0 0-16.308 0l-9.687 16.779a1.75 1.75 0 1 0 3.031 1.75l9.687-16.779a5.916 5.916 0 0 1 10.246 0l37.259 64.535a5.916 5.916 0 0 1-5.123 8.873H26.741a5.916 5.916 0 0 1-5.123-8.873l14.529-25.165a1.75 1.75 0 1 0-3.031-1.75L18.587 90.2a9.416 9.416 0 0 0 8.154 14.123h74.518a9.416 9.416 0 0 0 8.154-14.123" fill="#000000"></path><path d="M64.485 77.571a6.09 6.09 0 0 0 6.084-6.084v-20.71a6.09 6.09 0 0 0-6.084-6.083h-.97a6.09 6.09 0 0 0-6.084 6.083v20.71a6.09 6.09 0 0 0 6.084 6.084zm-3.554-6.084v-20.71a2.586 2.586 0 0 1 2.584-2.583h.97a2.586 2.586 0 0 1 2.584 2.583v20.71a2.587 2.587 0 0 1-2.584 2.584h-.97a2.587 2.587 0 0 1-2.584-2.584M64 94a6.569 6.569 0 1 0-6.569-6.569A6.577 6.577 0 0 0 64 94m0-9.638a3.069 3.069 0 1 1-3.069 3.069A3.073 3.073 0 0 1 64 84.359z" fill="#000000"></path></g></g></svg>
+                <span>Validiate</span>
+            </a>
+            <button class="dashboard-tab user-action-nav-button{% if show_action_form and tab == 'problems' %} active{% endif %}" type="button" data-action-tab="problems" aria-pressed="{{ 'true' if show_action_form and tab == 'problems' else 'false' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512" xml:space="preserve" class="problem-svg"><g><circle cx="256" cy="256" r="256" style="" fill="#e21b1b" data-original="#e21b1b" class=""></circle><path d="M510.28 285.304 367.912 142.936 150.248 368.608l140.928 140.928c115.176-15.84 205.88-108.248 219.104-224.232" style="" fill="#c40606" data-original="#c40606" class=""></path><path d="M354.376 371.536a19.95 19.95 0 0 1-14.144-5.856L146.408 171.848c-7.816-7.816-7.816-20.472 0-28.28s20.472-7.816 28.28 0L368.52 337.4c7.816 7.816 7.816 20.472 0 28.28a19.95 19.95 0 0 1-14.144 5.856" style="" fill="#ffffff" data-original="#ffffff" class=""></path><path d="M160.544 371.536a19.95 19.95 0 0 1-14.144-5.856c-7.816-7.816-7.816-20.472 0-28.28l193.832-193.832c7.816-7.816 20.472-7.816 28.28 0s7.816 20.472 0 28.28L174.688 365.68a19.94 19.94 0 0 1-14.144 5.856" fill="#ffffff" data-original="#ffffff" class=""></path></g></svg>
+                <span>Hurdles</span>
+            </button>
+            <button class="dashboard-tab user-action-nav-button{% if show_action_form and tab == 'bookings' %} active{% endif %}" type="button" data-action-tab="bookings" aria-pressed="{{ 'true' if show_action_form and tab == 'bookings' else 'false' }}">
+               <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512" xml:space="preserve" class="problem-svg"><g><linearGradient id="a" x1="0" x2="512" y1="256" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:#9DD6FC" stop-color="#9dd6fc"></stop><stop offset=".006" style="stop-color:#9DD6FC" stop-color="#9dd6fc"></stop><stop offset="1" style="stop-color:#D17FF7" stop-color="#d17ff7"></stop></linearGradient><path d="M216 332V140c0-22.091 17.909-40 40-40s40 17.909 40 40v152h40c44.183 0 80 35.817 80 80v40c0 44.183-35.817 80-80 80H216c-44.183 0-80-35.817-80-80v-80c0-22.091 17.909-40 40-40h.004c22.09 0 39.996 17.91 39.996 40v40m160-192h36c44.183 0 80-35.817 80-80s-35.817-80-80-80H100c-44.183 0-80 35.817-80 80s35.817 80 80 80h36" style="fill:none;stroke:url(#a);stroke-width:40;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10" fill="none" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10"></path></g></svg><span>Allocate</span>
+            </button>
+            <button class="dashboard-tab user-action-nav-button{% if show_action_form and tab == 'equipment' %} active{% endif %}" type="button" data-action-tab="equipment" aria-pressed="{{ 'true' if show_action_form and tab == 'equipment' else 'false' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512" xml:space="preserve" class="problem-svg"><g><path fill="#f6d76f" d="M268.457 0c-47.668 0-92.133 20.726-123.047 53.655-27.852 29.668-42.871 69.137-42.869 109.83l.009 188.138c.001 15.67 2.111 31.306 6.748 46.274C129.755 463.931 192.534 512 265.127 512c88.85 0 165.884-72.004 165.884-160.825V160.826C431.011 72.004 357.307 0 268.457 0m74.131 292.643c11.59 17.553 17.834 38.091 17.834 59.125v.111c0 53.448-41.83 96.776-95.295 96.776a98.3 98.3 0 0 1-31.137-5.055c-40.178-13.398-66.798-51.642-66.784-93.995l.062-185.382c.011-32.129 15.327-62.571 41.685-80.943 17.113-11.928 37.93-18.984 59.504-18.984 50.528 0 91.966 40.948 91.966 91.461 0 21.035-6.249 41.573-17.841 59.135-7.361 11.152-11.647 24.508-11.647 38.87 0 14.367 4.289 27.727 11.653 38.881" opacity="1" data-original="#f6d76f"></path><path fill="#f9bb68" d="M268.457 0q-2.349.001-4.687.07v64.349c1.558-.073 3.12-.122 4.687-.122 50.528 0 91.966 40.948 91.966 91.461 0 21.035-6.249 41.573-17.841 59.135-7.361 11.152-11.647 24.508-11.647 38.87 0 14.366 4.289 27.726 11.653 38.88 11.59 17.553 17.834 38.091 17.834 59.125v.111c0 53.448-41.83 96.776-95.295 96.776-.454 0-.905-.021-1.358-.028v63.358c.453.004.904.014 1.358.014 88.85 0 165.884-72.004 165.884-160.825V160.826C431.011 72.004 357.307 0 268.457 0" opacity="1" data-original="#f9bb68" class=""></path><path fill="#fff5f5" d="M80.989 226.149v59.702l51.211 12.06 55.854-12.06v-59.702l-54.972-11.571z" opacity="1" data-original="#fff5f5"></path><g fill="#eee"><path d="M93.762 345.553h81.518c7.055 0 12.774-5.719 12.774-12.774v-46.928H80.989v46.928c0 7.055 5.719 12.774 12.773 12.774M175.281 166.447H93.762c-7.055 0-12.774 5.719-12.774 12.774v46.929h107.066v-46.93c0-7.054-5.719-12.773-12.773-12.773" fill="#000000" opacity="1" data-original="#000000"></path></g></g></svg><span>Apparatus</span>
+            </button>
+            <a class="dashboard-tab{% if tab == 'about' %} active{% endif %}" href="/user/dashboard?tab=about"{% if tab == 'about' %} aria-current="page"{% endif %}>
+                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 24 25" style="enable-background:new 0 0 512 512" xml:space="preserve" class="problem-svg"><g><linearGradient id="b" x1="12" x2="12" y1=".219" y2="24.273" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#003aff"></stop><stop offset="1" stop-color="#90a8f9"></stop></linearGradient><clipPath id="a"><path d="M0 .246h24v24H0z" fill="#000000" opacity="1" data-original="#000000"></path></clipPath><g clip-path="url(#a)"><path fill="url(#b)" d="M.759 2.28A.5.5 0 0 0 .5 2.72v14a.5.5 0 0 0 .206.404l8.647 6.289c.047.034.099.058.146.09V7.535l-8.231-5.24a.5.5 0 0 0-.509-.014m1.812 7.182a.5.5 0 0 1 .686-.171l5 3a.5.5 0 0 1-.514.857l-5-3a.5.5 0 0 1-.172-.686m0 3a.5.5 0 0 1 .686-.171l5 3a.5.5 0 0 1-.514.857l-5-3a.5.5 0 0 1-.172-.686M23.241 2.28a.5.5 0 0 0-.509.017L14.5 7.536v15.967c.048-.032.1-.056.146-.09l8.647-6.29a.5.5 0 0 0 .207-.404v-14a.5.5 0 0 0-.259-.438M10.5 8.018v15.99c.478.17.981.265 1.5.265s1.022-.095 1.5-.264V8.018a4.6 4.6 0 0 1-3 0m1.5-7.8c-1.93 0-3.5 1.57-3.5 3.5s1.57 3.5 3.5 3.5 3.5-1.57 3.5-3.5-1.57-3.5-3.5-3.5" opacity="1" data-original="url(#b)" class=""></path></g></g></svg>
+                <span>About us</span>
+            </a>
+            <button class="dashboard-tab contact-us-trigger" id="contact-us-button" type="button" aria-expanded="false" aria-controls="contact-us-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 4h4l2 5-2.5 1.8a15 15 0 0 0 5.7 5.7L16 14l5 2v4a2 2 0 0 1-2.2 2A18 18 0 0 1 3 6.2 2 2 0 0 1 5 4Z"></path>
+                </svg>
+                <span>Contact us</span>
+            </button>
+        </nav>
+
+        <div class="contact-us-card" id="contact-us-card" role="dialog" aria-label="Administrator contact details" hidden>
+            <div class="contact-us-header">
+                <span class="contact-us-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 4h4l2 5-2.5 1.8a15 15 0 0 0 5.7 5.7L16 14l5 2v4a2 2 0 0 1-2.2 2A18 18 0 0 1 3 6.2 2 2 0 0 1 5 4Z"></path>
+                    </svg>
+                </span>
+                <div>
+                    <h3>Administrator Contact</h3>
+                    <p>Reach out for help or queries</p>
+                </div>
+            </div>
+            <div class="contact-us-details">
+                <div class="contact-us-item">
+                    <span>Admin Name</span>
+                    <strong>{{ admin_contact.name }}</strong>
+                </div>
+                <div class="contact-us-item">
+                    <span>Email</span>
+                    <strong><a href="mailto:{{ admin_contact.email }}">{{ admin_contact.email }}</a></strong>
+                </div>
+                <div class="contact-us-item">
+                    <span>Phone Number</span>
+                    <strong><a href="tel:{{ admin_contact.phone }}">{{ admin_contact.phone }}</a></strong>
+                </div>
+            </div>
+            <div class="contact-us-actions">
+                <button class="contact-us-ok" id="contact-us-ok" type="button">OK</button>
+            </div>
+        </div>
+
+        <div class="dashboard-tab-body account-main-card{% if show_action_form %} user-action-form-body{% endif %}{% if not show_action_form and tab in ['problems', 'upvotes', 'bookings', 'equipment'] and panel.records %} user-carousel-tab-body{% endif %}{% if not show_action_form and tab == 'about' %} user-about-body{% endif %}">
+            <section class="admin-tab-content{% if show_action_form %} user-action-form-tab{% endif %}" aria-live="polite"{% if panel.notice %} data-dashboard-notice="{{ panel.notice }}"{% endif %}>
+                {% if panel.about %}
+                <div class="admin-data-list about-data-list">
+                    <div class="user-problem-carousel about-card-carousel" data-problem-carousel data-visible-count="2" data-item-label="About cards" role="region" aria-roledescription="carousel" aria-label="About information cards">
+                        <button style="position: absolute; bottom: 8px;left: 8px;" class="user-problem-carousel-button"  type="button" data-problem-carousel-prev aria-label="Previous About cards" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        </button>
+                        <div class="user-problem-carousel-viewport">
+                            <div class="user-problem-carousel-track" data-problem-carousel-track>
+                    <article class="admin-data-row about-row user-problem-slide">
+                        <div class="data-row-main about-card-main">
+                            <div class="data-row-title about-card-header">
+                                <span class="about-card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"></path></svg>
+                                </span>
+                                <h3>{{ panel.about.institute }}</h3>
+                            </div>
+                            <div class="about-card-content">
+                                <h4>You can</h4>
+                                <ul class="about-points">
+                                    <li>Report issues</li>
+                                    <li>Track requests</li>
+                                    <li>Book spaces</li>
+                                    <li>Request equipment</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="admin-data-row about-row user-problem-slide">
+                        <div class="data-row-main about-card-main">
+                            <div class="data-row-title about-card-header">
+                                <span class="about-card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.5 8.5 0 0 1-12.9 7.3L3 20l1.2-3.5A8.5 8.5 0 1 1 20 11.5Z"></path><path d="M8 11.5h8M8 8.5h5"></path></svg>
+                                </span>
+                                <h3>How it helps</h3>
+                            </div>
+                            <div class="about-card-content">
+                                <h4>Stay informed</h4>
+                                <ul class="about-points">
+                                    <li>Campus help in one place</li>
+                                    <li>Highlight issues</li>
+                                    <li>Check updates</li>
+                                    <li>Contact admin</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="admin-data-row about-row user-problem-slide">
+                        <div class="data-row-main about-card-main">
+                            <div class="data-row-title about-card-header">
+                                <span class="about-card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 1.5 1.5L8 5M11 6h9M4 12l1.5 1.5L8 11m3 1h9M4 18l1.5 1.5L8 17m3 1h9"></path></svg>
+                                </span>
+                                <h3>Campus services</h3>
+                            </div>
+                            <div class="about-card-content">
+                                <h4>Services available</h4>
+                                <ul class="about-points">
+                                    <li>Maintenance reports</li>
+                                    <li>Space booking</li>
+                                    <li>Equipment requests</li>
+                                    <li>Support contacts</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="admin-data-row about-row user-problem-slide">
+                        <div class="data-row-main about-card-main">
+                            <div class="data-row-title about-card-header">
+                                <span class="about-card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                </span>
+                                <h3>Who it's for</h3>
+                            </div>
+                            <div class="about-card-content">
+                                <h4>Campus community</h4>
+                                <ul class="about-points">
+                                    <li>Students and faculty</li>
+                                    <li>Admin review</li>
+                                    <li>Clear updates</li>
+                                    <li>Campus support</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                            </div>
+                        </div>
+                        <button class="user-problem-carousel-button" type="button" data-problem-carousel-next aria-label="Next About cards">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                {% elif tab == "problems" and panel.records and not show_action_form %}
+                <div class="admin-data-list user-problems-list">
+                    <div class="user-problem-carousel" data-problem-carousel data-visible-count="2" data-item-label="problems" role="region" aria-roledescription="carousel" aria-label="Reported problems">
+                        <button class="user-problem-carousel-button" type="button" data-problem-carousel-prev aria-label="Previous problems" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        </button>
+                        <div class="user-problem-carousel-viewport">
+                            <div class="user-problem-carousel-track" data-problem-carousel-track>
+                    {% for record in panel.records %}
+                    {% set category_value = record.details|selectattr("label", "equalto", "Category")|map(attribute="value")|first|default("—") %}
+                    {% set priority_value = record.details|selectattr("label", "equalto", "Priority")|map(attribute="value")|first|default("—") %}
+                    {% set reported_value = record.details|selectattr("label", "equalto", "Reported")|map(attribute="value")|first|default("—") %}
+                    {% set upvotes_value = record.details|selectattr("label", "equalto", "Upvotes")|map(attribute="value")|first|default("0") %}
+                    {% set description_value = record.details|selectattr("label", "equalto", "Description")|map(attribute="value")|first|default("—") %}
+                    <div class="first-problem-layout user-problem-slide">
+                        <article class="first-problem-card">
+                            <div class="first-problem-image-wrap">
+                                <img class="first-problem-image" src="/static/media/backgrounds/AI.avif" alt="Problem Image">
+                                <div class="first-problem-upvotes" aria-label="{{ upvotes_value }} upvotes">
+                                    <span class="first-problem-upvotes-count">{{ upvotes_value }}</span>
+                                    <span class="first-problem-upvotes-label">Upvotes</span>
+                                </div>
+                                <div class="first-problem-status-card{% if record.status|lower == 'work done' %} is-done{% else %} is-pending{% endif %}">
+                                    <div class="first-problem-status-value">{{ record.status }}</div>
+                                    <div class="first-problem-status-label">Status</div>
+                                </div>
+                            </div>
+                            <div class="first-problem-summary">
+                                <div class="first-problem-summary-item">
+                                    <div class="first-problem-summary-value summary-underlined-not">{% if priority_value|lower == "medium" %}Mild Level{% elif priority_value|lower == "low" %}Lite Level{% else %}{{ priority_value }} Level{% endif %}</div>
+                                    <div class="first-problem-summary-label">Priority</div>
+                                </div>
+                                <div class="first-problem-summary-item">
+                                    <div class="first-problem-summary-value summary-underlined first-problem-category-value" title="{{ category_value }}">{{ category_value }}</div>
+                                    <div class="first-problem-summary-label category-summary-label">Category</div>
+                                </div>
+                                <div class="first-problem-summary-item">
+                                    <div class="first-problem-summary-value summary-underlined-not">{{ reported_value }}</div>
+                                    <div class="first-problem-summary-label">date</div>
+                                </div>
+                            </div>
+                            <div class="first-problem-heading">
+                                <span class="first-problem-title" title="{{ record.title }}">{{ record.title }}</span>
+                            </div>
+                            <p class="first-problem-subtitle">{{ record.subtitle }}</p>
+                        </article>
+                        <aside class="first-problem-description-card" aria-labelledby="first-problem-description-title-{{ record.number }}">
+                            <div style="display: flex; align-items: center; gap: 8px; justify-content: flex-start; margin-bottom: 8px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="des-svg" aria-hidden="true"><g transform="matrix(1.2,0,0,1.2,-12.395543670654334,-12)"><path fill="#ffba33" d="M81 110H19a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5h62a5 5 0 0 1 5 5v90a5 5 0 0 1-5 5"></path><path fill="#e99a00" d="M86 36H14V15a5 5 0 0 1 5-5h62a5 5 0 0 1 5 5z"></path><g fill="#000"><path d="M28 51a4 4 0 0 1 4-4h34a4 4 0 0 1 0 8H32a4 4 0 0 1-4-4M28 68a4 4 0 0 1 4-4h20a4 4 0 0 1 0 8H32a4 4 0 0 1-4-4M32 82a4 4 0 0 0 0 8h16a4 4 0 0 0 0-8z"></path></g><path fill="#ff7a00" fill-rule="evenodd" d="M103.089 48.536a5 5 0 0 0-7.07 0l-25.451 25.45a5 5 0 0 0-.995 1.416 3 3 0 0 1-.209.38q-.221.349-.39.742l-4.62 10.839c-1.413 3.314 1.934 6.66 5.248 5.248l10.839-4.62q.219-.094.424-.204.195-.105.406-.185a5 5 0 0 0 1.77-1.144l12.725-12.725 12.725-12.725a5 5 0 0 0 0-7.07z" clip-rule="evenodd"></path><path fill="#ce3b3b" d="M96.018 48.536a5 5 0 0 1 7.071 0l5.402 5.401a5 5 0 0 1 0 7.071l-.693.693-4.228 4.228-12.473-12.472z"></path></g></svg>
+                                <h2 style="text-align: center;" id="first-problem-description-title-{{ record.number }}">DESCRIPTION</h2>
+                            </div>
+                            <p class="first-problem-description-text">{{ description_value }}</p>
+                        </aside>
+                    </div>
+                    {% endfor %}
+                            </div>
+                        </div>
+                        <button class="user-problem-carousel-button" type="button" data-problem-carousel-next aria-label="Next problems"{% if panel.records|length <= 2 %} disabled{% endif %}>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                {% elif tab == "upvotes" and panel.records %}
+                <div class="admin-data-list user-upvotes-list">
+                    <div class="user-problem-carousel" data-problem-carousel data-visible-count="2" data-item-label="problems" role="region" aria-roledescription="carousel" aria-label="Problems to upvote">
+                        <button class="user-problem-carousel-button" type="button" data-problem-carousel-prev aria-label="Previous problems" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        </button>
+                        <div class="user-problem-carousel-viewport">
+                            <div class="user-problem-carousel-track" data-problem-carousel-track>
+                    {% for record in panel.records %}
+                    {% set status_lower = record.status|lower if record.status else "" %}
+                    {% set category_value = record.details|selectattr("label", "equalto", "Category")|map(attribute="value")|first|default("—") %}
+                    {% set priority_value = record.details|selectattr("label", "equalto", "Priority")|map(attribute="value")|first|default("—") %}
+                    {% set reported_value = record.details|selectattr("label", "equalto", "Reported")|map(attribute="value")|first|default("—") %}
+                    {% set description_value = record.details|selectattr("label", "equalto", "Description")|map(attribute="value")|first|default("—") %}
+                    <div class="first-problem-layout user-problem-slide">
+                        <article class="first-problem-card">
+                            <div class="first-problem-image-wrap">
+                                <img class="first-problem-image" src="/static/media/backgrounds/AI.avif" alt="Problem Image">
+                                <div class="first-problem-status-card{% if status_lower == 'work done' %} is-done{% else %} is-pending{% endif %}">
+                                    <div class="first-problem-status-value">{{ record.status }}</div>
+                                    <div class="first-problem-status-label">Status</div>
+                                </div>
+                                <form class="account-upvote-form first-problem-upvote-form" method="post" action="/user/action">
+                                    <input type="hidden" name="action" value="upvote-problem">
+                                    <input type="hidden" name="record_id" value="{{ record.upvote.record_id }}">
+                                    <input type="hidden" name="return_tab" value="{{ record.upvote.return_tab }}">
+                                    <button class="first-problem-upvote-button" type="submit"{% if record.upvote.has_voted %} disabled aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>
+                                        {% if record.upvote.has_voted %}Upvoted{% else %}Upvote +1{% endif %}
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="first-problem-summary">
+                                <div class="first-problem-summary-item">
+                                    <div class="first-problem-summary-value summary-underlined-not">{% if priority_value|lower == "medium" %}Mild Level{% elif priority_value|lower == "low" %}Lite Level{% else %}{{ priority_value }} Level{% endif %}</div>
+                                    <div class="first-problem-summary-label">Priority</div>
+                                </div>
+                                <div class="first-problem-summary-item">
+                                    <div class="first-problem-summary-value summary-underlined first-problem-category-value" title="{{ category_value }}">{{ category_value }}</div>
+                                    <div class="first-problem-summary-label category-summary-label">Category</div>
+                                </div>
+                                <div class="first-problem-summary-item">
+                                    <div class="first-problem-summary-value summary-underlined-not">{{ reported_value }}</div>
+                                    <div class="first-problem-summary-label">date</div>
+                                </div>
+                            </div>
+                            <div class="first-problem-heading">
+                                <span class="first-problem-title" title="{{ record.title }}">{{ record.title }}</span>
+                            </div>
+                            <p class="first-problem-subtitle">{{ record.subtitle }}</p>
+                            <div class="first-problem-upvote-row">
+                                <div class="first-problem-upvote-count" aria-label="{{ record.upvote.count }} upvotes">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                                    <strong>{{ record.upvote.count }}</strong>
+                                    <span>Upvotes</span>
+                                </div>
+                            </div>
+                        </article>
+                        <aside class="first-problem-description-card" aria-labelledby="upvote-problem-description-title-{{ record.number }}">
+                            <div class="first-problem-description-heading">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="des-svg" aria-hidden="true"><g transform="matrix(1.2,0,0,1.2,-12.395543670654334,-12)"><path fill="#ffba33" d="M81 110H19a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5h62a5 5 0 0 1 5 5v90a5 5 0 0 1-5 5"></path><path fill="#e99a00" d="M86 36H14V15a5 5 0 0 1 5-5h62a5 5 0 0 1 5 5z"></path><g fill="#000"><path d="M28 51a4 4 0 0 1 4-4h34a4 4 0 0 1 0 8H32a4 4 0 0 1-4-4M28 68a4 4 0 0 1 4-4h20a4 4 0 0 1 0 8H32a4 4 0 0 1-4-4M32 82a4 4 0 0 0 0 8h16a4 4 0 0 0 0-8z"></path></g><path fill="#ff7a00" fill-rule="evenodd" d="M103.089 48.536a5 5 0 0 0-7.07 0l-25.451 25.45a5 5 0 0 0-.995 1.416 3 3 0 0 1-.209.38q-.221.349-.39.742l-4.62 10.839c-1.413 3.314 1.934 6.66 5.248 5.248l10.839-4.62q.219-.094.424-.204.195-.105.406-.185a5 5 0 0 0 1.77-1.144l12.725-12.725 12.725-12.725a5 5 0 0 0 0-7.07z" clip-rule="evenodd"></path><path fill="#ce3b3b" d="M96.018 48.536a5 5 0 0 1 7.071 0l5.402 5.401a5 5 0 0 1 0 7.071l-.693.693-4.228 4.228-12.473-12.472z"></path></g></svg>
+                                <h2 id="upvote-problem-description-title-{{ record.number }}">DESCRIPTION</h2>
+                            </div>
+                            <p class="first-problem-description-text">{{ description_value }}</p>
+                        </aside>
+                    </div>
+                    {% endfor %}
+                            </div>
+                        </div>
+                        <button class="user-problem-carousel-button" type="button" data-problem-carousel-next aria-label="Next problems"{% if panel.records|length <= 2 %} disabled{% endif %}>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                {% elif tab == "bookings" and panel.records and not show_action_form %}
+                <div class="admin-data-list user-bookings-list">
+                    <div class="user-problem-carousel" data-problem-carousel data-visible-count="3" data-item-label="bookings" role="region" aria-roledescription="carousel" aria-label="My Space bookings">
+                        <button class="user-problem-carousel-button" type="button" data-problem-carousel-prev aria-label="Previous bookings" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        </button>
+                        <div class="user-problem-carousel-viewport">
+                            <div class="user-problem-carousel-track" data-problem-carousel-track>
+                    {% for record in panel.records %}
+                    {% set status_lower = record.status|lower if record.status else "" %}
+                    {% set room_value = record.details|selectattr("label", "equalto", "Room")|map(attribute="value")|first|default("—") %}
+                    {% set category_value = record.details|selectattr("label", "equalto", "Category")|map(attribute="value")|first|default("—") %}
+                    {% set date_value = record.details|selectattr("label", "equalto", "Date")|map(attribute="value")|first|default("—") %}
+                    {% set time_value = record.details|selectattr("label", "equalto", "Time")|map(attribute="value")|first|default("—")|replace(" AM", "")|replace(" PM", "")|replace(":00", "") %}
+                    <article class="first-problem-card user-booking-card user-problem-slide">
+                        <div class="first-problem-image-wrap">
+                            <img class="first-problem-image" src="/static/media/backgrounds/AI.avif" alt="Booking Image">
+                            <div class="first-problem-status-card user-booking-status-card{% if status_lower == 'cancelled' %} is-cancelled{% elif status_lower == 'used' %} is-used{% else %} is-booked{% endif %}">
+                                <div class="first-problem-status-value">{{ record.status }}</div>
+                            </div>
+                            {% if record.cancel_booking %}
+                            <form class="booking-cancel-overlay account-cancel-form" method="post" action="/user/action">
+                                <input type="hidden" name="action" value="cancel-space">
+                                <input type="hidden" name="record_id" value="{{ record.cancel_booking.record_id }}">
+                                <input type="hidden" name="return_tab" value="{{ record.cancel_booking.return_tab }}">
+                                <button class="booking-cancel-button" type="submit">Cancel</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                        <div class="first-problem-summary">
+                            <div class="first-problem-summary-item">
+                                <div class="first-problem-summary-value summary-underlined-not">{{ time_value }}</div>
+                                <div class="first-problem-summary-label">Time</div>
+                            </div>
+                            <div class="first-problem-summary-item">
+                                <div class="first-problem-summary-value summary-underlined first-problem-category-value" title="{{ record.subtitle }}">{{ record.subtitle }}</div>
+                                <div class="first-problem-summary-label">Used for</div>
+                            </div>
+                            <div class="first-problem-summary-item">
+                                <div class="first-problem-summary-value summary-underlined-not">{{ date_value }}</div>
+                                <div class="first-problem-summary-label">Date</div>
+                            </div>
+                        </div>
+                        <div class="first-problem-heading">
+                            <span class="first-problem-title" title="{{ record.title }}">{{ record.title }}</span>
+                        </div>
+                        <p class="first-problem-subtitle user-booking-room-line"><span>{{ category_value }}</span><span aria-hidden="true">·</span><span>Room {{ room_value }}</span></p>
+                    </article>
+                    {% endfor %}
+                            </div>
+                        </div>
+                        <button class="user-problem-carousel-button" type="button" data-problem-carousel-next aria-label="Next bookings"{% if panel.records|length <= 3 %} disabled{% endif %}>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                {% elif tab == "equipment" and panel.records and not show_action_form %}
+                <div class="admin-data-list user-equipment-list">
+                    <div class="user-problem-carousel" data-problem-carousel data-visible-count="3" data-item-label="equipment requests" role="region" aria-roledescription="carousel" aria-label="AV Gear requests">
+                        <button class="user-problem-carousel-button" type="button" data-problem-carousel-prev aria-label="Previous equipment requests" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        </button>
+                        <div class="user-problem-carousel-viewport">
+                            <div class="user-problem-carousel-track" data-problem-carousel-track>
+                    {% for record in panel.records %}
+                    {% set status_lower = record.status|lower if record.status else "" %}
+                    {% set equipment_status_parts = (record.status or "Status unavailable").split(" · ", 1) %}
+                    {% set equipment_value = record.details|selectattr("label", "equalto", "Equipment")|map(attribute="value")|first|default("Equipment request") %}
+                    {% set item_id_value = record.details|selectattr("label", "equalto", "Item ID")|map(attribute="value")|first|default("—") %}
+                    {% set category_value = record.details|selectattr("label", "equalto", "Category")|map(attribute="value")|first|default("—") %}
+                    {% set date_time_value = record.details|selectattr("label", "equalto", "Date / time")|map(attribute="value")|first|default("—") %}
+                    {% set date_time_parts = date_time_value.split(" · ", 1) %}
+                    {% set date_value = date_time_parts[0]|default("—") %}
+                    {% set time_value = date_time_parts[1]|default("—")|replace(" AM", "")|replace(" PM", "")|replace(":00", "") %}
+                    {% set expected_return_value = record.details|selectattr("label", "equalto", "Expected return")|map(attribute="value")|first|default("—") %}
+                    {% set returned_value = record.details|selectattr("label", "equalto", "Returned")|map(attribute="value")|first|default("—") %}
+                    <article class="first-problem-card user-booking-card user-equipment-card user-problem-slide">
+                        <div class="first-problem-image-wrap">
+                            <img class="first-problem-image" src="/static/media/backgrounds/AI.avif" alt="Equipment request">
+                            <div class="first-problem-status-card user-equipment-status-card">
+                                {% for status_part in equipment_status_parts %}
+                                <div class="first-problem-status-value user-equipment-status-value">{{ status_part }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="first-problem-summary">
+                            <div class="first-problem-summary-item">
+                                <div class="first-problem-summary-value summary-underlined-not">{{ time_value }}</div>
+                                <div class="first-problem-summary-label">Time</div>
+                            </div>
+                            <div class="first-problem-summary-item">
+                                <div class="first-problem-summary-value summary-underlined first-problem-category-value" title="{{ record.subtitle }}">{{ record.subtitle }}</div>
+                                <div class="first-problem-summary-label">Used for</div>
+                            </div>
+                            <div class="first-problem-summary-item">
+                                <div class="first-problem-summary-value summary-underlined-not">{{ date_value }}</div>
+                                <div class="first-problem-summary-label">Date</div>
+                            </div>
+                        </div>
+                        <div class="first-problem-heading">
+                            <span class="first-problem-title" title="{{ equipment_value }}">{{ equipment_value }}</span>
+                        </div>
+                        <p class="first-problem-subtitle user-booking-room-line"><span>{{ category_value }}</span><span aria-hidden="true">·</span><span>ID {{ item_id_value }}</span></p>
+                        {% if record.title != equipment_value %}
+                        <p class="user-equipment-purpose"><strong>Purpose:</strong> {{ record.title }}</p>
+                        {% endif %}
+                        {% if expected_return_value != "—" or returned_value != "—" %}
+                        <p class="user-equipment-return-line">
+                            {% if returned_value != "—" %}
+                            <span>Returned: {{ returned_value }}</span>
+                            {% elif expected_return_value != "—" %}
+                            <span>Expected return: {{ expected_return_value }}</span>
+                            {% endif %}
+                        </p>
+                        {% endif %}
+                    </article>
+                    {% endfor %}
+                            </div>
+                        </div>
+                        <button class="user-problem-carousel-button" type="button" data-problem-carousel-next aria-label="Next equipment requests"{% if panel.records|length <= 3 %} disabled{% endif %}>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                {% elif panel.empty_message and not show_action_form %}
+                <p class="empty-state">{{ panel.empty_message }}</p>
+                {% endif %}
+            </section>
+
+            {% if panel.form %}
+            {% include "user/action_form.html" %}
+            {% endif %}
+            {#
+            {% if show_action_form %}
+            <section class="user-action-form-panel" id="user-action-form-panel" role="region" aria-labelledby="user-action-form-title">
+            {% else %}
+            <dialog class="profile-dialog resource-dialog" id="user-action-dialog" aria-labelledby="user-action-form-title">
+            {% endif %}
+                {% if panel.form.kind == "problems" %}
+                <form class="resource-form account-form account-form-stepped" method="post" action="/user/action" data-step-form novalidate>
+                    <input type="hidden" name="action" value="report-problem">
+                    <h2 id="user-action-form-title">{{ panel.form.dialog_title }}</h2>
+                    <div class="account-form-stepper" role="group" aria-label="Problem report steps">
+                        <button class="account-form-step-indicator is-active" type="button" data-step-target="0" aria-current="step">
+                            <span class="account-form-step-number">1</span><span>Problem</span>
+                        </button>
+                        <span class="account-form-step-line" aria-hidden="true"></span>
+                        <button class="account-form-step-indicator" type="button" data-step-target="1">
+                            <span class="account-form-step-number">2</span><span>Details</span>
+                        </button>
+                    </div>
+                    <div class="account-form-steps">
+                        <div class="account-form-step is-active" data-form-step="0">
+                            <div class="account-form-step-fields">
+                                <label>Problem title<input name="topic_name" maxlength="160" required></label>
+                                <label>Location<input name="location" maxlength="200" required></label>
+                            </div>
+                        </div>
+                        <div class="account-form-step" data-form-step="1">
+                            <div class="account-form-step-fields">
+                                <label>Date<input name="date" type="date" value="{{ panel.form.date }}" required></label>
+                                <label>Time<input name="time" type="text" value="{{ panel.form.time }}" placeholder="09:00 AM" required></label>
+                                <label>Category
+                                    <select name="category" required>
+                                        <option value="" disabled selected>Choose a category</option>
+                                        {% for category in panel.form.categories %}
+                                        <option value="{{ category }}">{{ category }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                                <label>Priority
+                                    <select name="problem_level" required>
+                                        {% for level in panel.form.levels %}
+                                        <option value="{{ level }}"{% if loop.first %} selected{% endif %}>{{ level }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                                <label class="resource-description">Description<textarea name="description" maxlength="1000" required></textarea></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="account-form-footer">
+                        <span class="account-form-step-caption" data-form-step-caption>Step 1 of 2</span>
+                        <div class="account-form-footer-actions">
+                            <button class="account-form-control account-form-back" type="button" data-step-back hidden>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                                Back
+                            </button>
+                            <button class="profile-cancel" id="{% if show_action_form %}close-user-action-form{% else %}close-user-action-dialog{% endif %}" type="button">Cancel</button>
+                            <button class="account-form-control account-form-next" type="button" data-step-next>
+                                Continue
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                            </button>
+                            <button class="profile-save account-form-submit" type="submit" data-step-submit hidden>Save report</button>
+                        </div>
+                    </div>
+                </form>
+                {% elif panel.form.kind == "bookings" %}
+                <form class="resource-form account-form account-form-stepped" method="post" action="/user/action" data-step-form novalidate>
+                    <input type="hidden" name="action" value="book-space">
+                    <h2 id="user-action-form-title">{{ panel.form.dialog_title }}</h2>
+                    <div class="account-form-stepper" role="group" aria-label="Space booking steps">
+                        <button class="account-form-step-indicator is-active" type="button" data-step-target="0" aria-current="step">
+                            <span class="account-form-step-number">1</span><span>Space</span>
+                        </button>
+                        <span class="account-form-step-line" aria-hidden="true"></span>
+                        <button class="account-form-step-indicator" type="button" data-step-target="1">
+                            <span class="account-form-step-number">2</span><span>Schedule</span>
+                        </button>
+                    </div>
+                    <div class="account-form-steps">
+                        <div class="account-form-step is-active" data-form-step="0">
+                            <div class="account-form-step-fields">
+                                <label>Category
+                                    <select name="space_category" id="booking-category" required>
+                                        {% for category in panel.form.categories %}
+                                        <option value="{{ category }}"{% if category == panel.form.default_category %} selected{% endif %}>{{ category }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                                <label>Room number
+                                    <select name="college_space_id" id="booking-room" required>
+                                        {% for room in panel.form.rooms %}
+                                        <option value="{{ room.id }}" data-category="{{ room.category }}" data-name="{{ room.name }}"{% if room.id == panel.form.default_room_id %} selected{% endif %}>{{ room.room_number }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                                <label class="resource-description">Room name<input id="booking-room-name" type="text" value="{{ panel.form.default_room_name }}" readonly></label>
+                            </div>
+                        </div>
+                        <div class="account-form-step" data-form-step="1">
+                            <div class="account-form-step-fields">
+                                <label>Date<input name="date" type="date" value="{{ panel.form.date }}" min="{{ panel.form.date }}" required></label>
+                                <label>Arrival time
+                                    <select name="arrival_time" id="booking-arrival-time" required>
+                                        {% for arrival in panel.form.arrival_times %}
+                                        <option value="{{ arrival.value }}" data-departure="{{ arrival.departure }}"{% if loop.first %} selected{% endif %}>{{ arrival.label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                                <label class="resource-description">Departure time<input id="booking-departure-time" type="text" value="{{ panel.form.arrival_times[0].departure }}" readonly></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="account-form-footer">
+                        <span class="account-form-step-caption" data-form-step-caption>Step 1 of 2</span>
+                        <div class="account-form-footer-actions">
+                            <button class="account-form-control account-form-back" type="button" data-step-back hidden>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                                Back
+                            </button>
+                            <button class="profile-cancel" id="{% if show_action_form %}close-user-action-form{% else %}close-user-action-dialog{% endif %}" type="button">Cancel</button>
+                            <button class="account-form-control account-form-next" type="button" data-step-next{% if not panel.form.rooms %} disabled{% endif %}>
+                                Continue
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                            </button>
+                            <button class="profile-save account-form-submit" type="submit" data-step-submit hidden>Book space</button>
+                        </div>
+                    </div>
+                </form>
+                <script type="application/json" id="booking-room-data">{{ panel.form.rooms | tojson }}</script>
+                {% elif panel.form.kind == "equipment" %}
+                <form class="resource-form account-form account-form-stepped" method="post" action="/user/action" data-step-form novalidate>
+                    <input type="hidden" name="action" value="request-equipment">
+                    <h2 id="user-action-form-title">{{ panel.form.dialog_title }}</h2>
+                    <div class="account-form-stepper" role="group" aria-label="Equipment request steps">
+                        <button class="account-form-step-indicator is-active" type="button" data-step-target="0" aria-current="step">
+                            <span class="account-form-step-number">1</span><span>Equipment</span>
+                        </button>
+                        <span class="account-form-step-line" aria-hidden="true"></span>
+                        <button class="account-form-step-indicator" type="button" data-step-target="1">
+                            <span class="account-form-step-number">2</span><span>Request</span>
+                        </button>
+                    </div>
+                    <div class="account-form-steps">
+                        <div class="account-form-step is-active" data-form-step="0">
+                            <div class="account-form-step-fields">
+                                <label>Category
+                                    <select name="equipment_category" id="equipment-category" required>
+                                        {% for category in panel.form.categories %}
+                                        <option value="{{ category }}"{% if category == panel.form.default_category %} selected{% endif %}>{{ category }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                                <label>Equipment
+                                    <select name="equipment_id" id="equipment-item" required>
+                                        {% for item in panel.form["items"] %}
+                                        <option value="{{ item.id }}" data-category="{{ item.category }}" data-name="{{ item.name }}">{{ item.name }}{% if item.item_id != "—" %} ({{ item.item_id }}){% endif %}</option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                                <label class="resource-description">Purpose<input name="topic_name" maxlength="160" required></label>
+                            </div>
+                        </div>
+                        <div class="account-form-step" data-form-step="1">
+                            <div class="account-form-step-fields">
+                                <label>Date<input name="date" id="equipment-date" type="date" value="{{ panel.form.date }}" min="{{ panel.form.date }}" required></label>
+                                <label>Arrival time
+                                    <select name="arrival_time" id="equipment-arrival-time" required>
+                                        {% for arrival in panel.form.arrival_times %}
+                                        <option value="{{ arrival.value }}" data-departure="{{ arrival.departure }}"{% if loop.first %} selected{% endif %}>{{ arrival.label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                                <label>Departure time<input id="equipment-departure-time" type="text" value="{{ panel.form.arrival_times[0].departure }}" readonly></label>
+                                <label class="resource-description">Description<textarea name="description" maxlength="1000" required></textarea></label>
+                                <label class="resource-description resource-checkbox">
+                                    <input type="checkbox" name="cleaning_confirmed" value="yes" required>
+                                    <span>A fine can be applied if this equipment is not returned clean. Tick this box to book it.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="account-form-footer">
+                        <span class="account-form-step-caption" data-form-step-caption>Step 1 of 2</span>
+                        <div class="account-form-footer-actions">
+                            <button class="account-form-control account-form-back" type="button" data-step-back hidden>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                                Back
+                            </button>
+                            <button class="profile-cancel" id="{% if show_action_form %}close-user-action-form{% else %}close-user-action-dialog{% endif %}" type="button">Cancel</button>
+                            <button class="account-form-control account-form-next" type="button" data-step-next{% if not panel.form["items"] %} disabled{% endif %}>
+                                Continue
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                            </button>
+                            <button class="profile-save account-form-submit" type="submit" data-step-submit{% if not panel.form["items"] %} disabled{% endif %} hidden>Book equipment</button>
+                        </div>
+                    </div>
+                </form>
+                <script type="application/json" id="equipment-item-data">{{ panel.form["items"] | tojson }}</script>
+                {% endif %}
+            {% if show_action_form %}
+            </section>
+            {% else %}
+            </dialog>
+            {% endif %}
+            {% endif %}
+            #}
+        </div>
+    </main>
+
+    <dialog class="profile-dialog" id="user-profile-dialog" aria-labelledby="user-profile-title">
+        <form class="profile-form user-profile-form" method="post" action="/user/profile">
+            <input type="hidden" name="form_type" value="user_profile">
+            <input type="hidden" name="return_tab" value="{{ tab }}">
+            <h2 id="user-profile-title">Edit user details</h2>
+            <label class="profile-field">
+                ID
+                <input value="{{ profile.identity }}" readonly tabindex="-1" aria-readonly="true">
+            </label>
+            <label class="profile-field">
+                Name
+                <input name="name" type="text" maxlength="120" value="{{ profile.name }}" autocomplete="name" required>
+            </label>
+            <label class="profile-field">
+                Phone number
+                <input name="phone_number" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" value="{{ profile.phone_number }}" autocomplete="tel" required>
+            </label>
+            <label class="profile-field">
+                Email
+                <input name="email" type="email" maxlength="254" value="{{ profile.email }}" autocomplete="email" required>
+            </label>
+            <label class="profile-field">
+                Department
+                <select name="department" required>
+                    <option value="" disabled{% if not profile.department %} selected{% endif %}>Choose a department</option>
+                    {% for department in profile.departments %}
+                    <option value="{{ department }}"{% if department == profile.department %} selected{% endif %}>{{ department|replace("-", " ")|title }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="profile-field">
+                Gender
+                <select name="gender" required>
+                    <option value="" disabled{% if not profile.gender %} selected{% endif %}>Choose gender</option>
+                    <option value="male"{% if profile.gender == "male" %} selected{% endif %}>Male</option>
+                    <option value="female"{% if profile.gender == "female" %} selected{% endif %}>Female</option>
+                </select>
+            </label>
+            <div class="profile-actions">
+                <button class="profile-cancel" type="button" data-profile-dialog-close>Cancel</button>
+                <button class="profile-save" type="submit">Save changes</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="/static/js/search.js?v=dashboard-search-20261213-1" defer></script>
+    <script src="/static/js/user.js?v=dashboard-steps-20261214-6" defer></script>
+</body>
+</html>

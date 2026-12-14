@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/lato/font.css">
+    <link rel="stylesheet" href="/static/css/admin.css?v=dashboard-admin-20261213-4">
+</head>
+<body>
+    <header class="account-banner">
+        <div class="account-banner-inner">
+            <section class="admin-profile" aria-label="Admin profile">
+                <div class="profile-heading">
+                    <div class="account-crumb">
+                        <span>My Account</span>
+                        <svg viewBox="0 0 10 16" aria-hidden="true">
+                            <path d="m2 2 6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path>
+                        </svg>
+                    </div>
+                    <div class="profile-identity">
+                        <div class="profile-name-row">
+                            <h1 class="admin-name">{{ADMIN_NAME}}</h1>
+                            <button class="edit-profile-button" id="edit-profile" type="button" aria-label="Edit admin details" title="Edit admin details">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="m15 5 4 4M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="profile-contact">
+                            <span class="contact-item">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M5 3h4l2 5-2.5 1.8a15 15 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2.2 2A18 18 0 0 1 3 5.2 2 2 0 0 1 5 3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                </svg>
+                                <span>{{ADMIN_PHONE}}</span>
+                            </span>
+                            <span class="contact-item">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <rect x="2.5" y="4.5" width="19" height="15" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+                                    <path d="m3.5 6 8.5 7 8.5-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                </svg>
+                                <span>{{ADMIN_EMAIL}}</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </header>
+    <main class="dashboard-panel" aria-label="Admin dashboard">
+        {{ADMIN_TABS}}
+        <div class="dashboard-tab-body" data-profile-message="{{PROFILE_MESSAGE}}" data-open-profile-dialog="{{OPEN_PROFILE_DIALOG}}" data-open-resource-dialog="{{OPEN_RESOURCE_DIALOG}}">{{ADMIN_CONTENT}}</div>
+    </main>
+    <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-title">
+        <form class="profile-form" action="/admin/profile" method="post">
+            <input type="hidden" name="form_type" value="admin_profile">
+            <h2 id="profile-title">Edit admin details</h2>
+            <label class="profile-field" for="admin-name-input">
+                Name
+                <input id="admin-name-input" name="name" type="text" value="{{ADMIN_NAME}}" maxlength="120" autocomplete="name" required>
+            </label>
+            <label class="profile-field" for="admin-phone-input">
+                Phone number
+                <input id="admin-phone-input" name="phone_number" type="tel" value="{{ADMIN_PHONE_INPUT}}" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required>
+            </label>
+            <label class="profile-field" for="admin-email-input">
+                Email
+                <input id="admin-email-input" name="email" type="email" value="{{ADMIN_EMAIL}}" maxlength="254" autocomplete="email" required>
+            </label>
+            <div class="profile-actions">
+                <button class="profile-cancel" id="close-profile" type="button">Cancel</button>
+                <button class="profile-save" type="submit">Save changes</button>
+            </div>
+        </form>
+    </dialog>
+    <script src="/static/js/search.js?v=dashboard-search-20261213-1" defer></script>
+    <script src="/static/js/admin.js" defer></script>
+</body>
+</html>

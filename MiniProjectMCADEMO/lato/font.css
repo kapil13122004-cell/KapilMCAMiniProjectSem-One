@@ -1,0 +1,54 @@
+body {
+    font-family: MyFont, sans-serif;
+}
+
+/* Font face declarations - each file carries its own built-in weight & style */
+@font-face {
+    font-family: MyFont;
+    src: url('Lato-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: MyFontit;
+    src: url('Lato-Italic.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: MyFonttn;
+    src: url('Lato-Thin.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: MyFonttnit;
+    src: url('Lato-ThinItalic.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: MyFontlt;
+    src: url('Lato-Light.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: MyFontltit;
+    src: url('Lato-LightItalic.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: MyFontb;
+    src: url('Lato-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: MyFontbit;
+    src: url('Lato-BoldItalic.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: MyFontbl;
+    src: url('Lato-Black.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: MyFontblit;
+    src: url('Lato-BlackItalic.ttf') format('truetype');
+}

@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CampusDesk - Student & Faculty Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/Css/style.css">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-primary px-4">
+        <span class="navbar-brand fw-bold">CampusDesk</span>
+        <div class="text-white">
+            Logged in as <strong>{{NAME}}</strong> ({{ROLE}}) |
+            <a href="/logout" class="btn btn-sm btn-outline-light ms-2">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card shadow-sm p-4 h-100">
+                    <h5>Report Campus Issue</h5>
+                    <p class="text-muted small">Submit maintenance, IT, or classroom complaints.</p>
+                    <form action="/submit_complaint" method="POST">
+                        <div class="mb-2">
+                            <input type="text" name="location" class="form-control" placeholder="Location (e.g., Lab 2, Seminar Hall)" required>
+                        </div>
+                        <div class="mb-2">
+                            <input type="text" name="issue" class="form-control" placeholder="Issue summary (e.g., Projector not turning on)" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm">Submit Complaint</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm p-4 h-100">
+                    <h5>Book Facility or Equipment</h5>
+                    <p class="text-muted small">Reserve halls, labs, or projectors without conflicts.</p>
+                    <form action="/book_resource" method="POST">
+                        <div class="mb-2">
+                            <select name="resource" class="form-select" required>
+                                <option value="Computer Lab 1">Computer Lab 1</option>
+                                <option value="Seminar Hall">Seminar Hall</option>
+                                <option value="Portable Projector">Portable Projector</option>
+                            </select>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col"><input type="date" name="date" class="form-control" required></div>
+                            <div class="col"><input type="text" name="slot" class="form-control" placeholder="Slot (e.g., 10:00 - 11:00)" required></div>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-sm">Request Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm p-4 mt-4">
+            <h5>My Submitted Complaints & Bookings</h5>
+            {{USER_RECORDS}}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,445 @@
+@font-face {
+    font-family: "SpotifyMix User Form";
+    src: url("/admin-form-fonts/SpotifyMix-Regular.woff") format("woff");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "SpotifyMix User Form";
+    src: url("/admin-form-fonts/SpotifyMix-Medium.woff") format("woff");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "SpotifyMix User Form";
+    src: url("/admin-form-fonts/SpotifyMix-Bold.woff") format("woff");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "SpotifyMix User Form";
+    src: url("/admin-form-fonts/SpotifyMix-Extrabold.woff") format("woff");
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+}
+
+.dashboard-tab-body.user-action-form-body {
+    --action-form-center-offset: 14px;
+}
+
+.user-action-form-tab {
+    position: relative;
+    min-height: min(700px, calc(100vh - 220px));
+    overflow: visible;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+}
+
+.user-action-form-tab .problem-step-form {
+    top: calc(50% - var(--action-form-center-offset));
+}
+
+.user-action-form-tab .problem-name-container,
+.resource-dialog .problem-name-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-action-form-tab .welcome-text,
+.resource-dialog .welcome-text {
+    width: 100%;
+    margin-bottom: 0.9rem;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+    font-size: 2.1rem;
+    font-weight: 800;
+}
+
+.user-action-form-tab .problem-name,
+.resource-dialog .problem-name {
+    display: block;
+    width: 365px;
+    max-width: 100%;
+}
+
+.user-action-form-tab .problem-text,
+.resource-dialog .problem-text {
+    display: block;
+    margin: 4px 0;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.user-action-form-tab .problem-name input:not([type="checkbox"]),
+.resource-dialog .problem-name input:not([type="checkbox"]) {
+    width: 100%;
+    height: 50.4px;
+    padding: 1rem;
+    color: #333;
+    background: #fff;
+    border: 2px solid #7777779d;
+    border-radius: 0.2rem;
+    caret-color: #333;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.user-action-form-tab .problem-name input:not([type="checkbox"]):focus,
+.resource-dialog .problem-name input:not([type="checkbox"]):focus {
+    border: 2px solid #7777779d;
+    outline: none;
+}
+
+.user-action-form-tab .problem-name input::placeholder,
+.resource-dialog .problem-name input::placeholder {
+    color: #9a9a9a;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+    font-size: 1rem;
+}
+
+.user-action-form-tab .category,
+.resource-dialog .category {
+    width: 100%;
+    height: 50.4px;
+    padding: 0 1rem;
+    color: #979797;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234100f4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.2rem;
+    border: 2px solid #7777779d;
+    border-radius: 0.2rem;
+    cursor: pointer;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.user-action-form-tab .category:focus,
+.resource-dialog .category:focus {
+    border: 2px solid #7777779d;
+    outline: none;
+}
+
+.user-action-form-tab .category option,
+.resource-dialog .category option {
+    padding: 10px;
+    color: #000;
+    background: #fff;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+    font-size: 1rem;
+}
+
+.user-action-form-tab .problem-name textarea,
+.resource-dialog .problem-name textarea {
+    display: block;
+    width: 100%;
+    min-height: 100px;
+    padding: 1rem;
+    color: #333;
+    background: #fff;
+    border: 2px solid #7777779d;
+    border-radius: 0.2rem;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    resize: vertical;
+}
+
+.user-action-form-tab .add-btn,
+.resource-dialog .add-btn {
+    display: flex;
+    width: 3rem;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    overflow: visible;
+    color: #000;
+    background: #1ed760;
+    border: 0;
+    border-radius: 50%;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+}
+
+.user-action-form-tab .problem-submit-btn,
+.resource-dialog .problem-submit-btn {
+    position: absolute;
+    right: 32px;
+    bottom: 32px;
+    white-space: nowrap;
+    transform-origin: bottom right;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.user-action-form-tab .submit-toggle-btn,
+.resource-dialog .submit-toggle-btn {
+    display: none;
+    position: absolute;
+    right: 32px;
+    bottom: 32px;
+    z-index: 20;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    background: #1ed760;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgb(30 215 96 / 40%);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.user-action-form-tab .submit-toggle-btn:active,
+.resource-dialog .submit-toggle-btn:active {
+    transform: scale(0.92);
+}
+
+.resource-dialog.resource-dialog {
+    position: relative;
+    min-height: min(660px, calc(100vh - 40px));
+    overflow: visible;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+}
+
+.resource-dialog-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 12;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    color: #333;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.problem-step-tabs {
+    position: absolute;
+    top: 32px;
+    left: 32px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.problem-step-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.problem-step-tab:focus-visible,
+.submit-toggle-btn:focus-visible,
+.problem-submit-btn:focus-visible,
+.resource-dialog-close:focus-visible {
+    outline: 3px solid rgb(30 215 96 / 40%);
+    outline-offset: 3px;
+}
+
+.problem-step-tab.active .step-circle {
+    color: #000;
+    background: #1ed760;
+    border-color: #1ed760;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.step-circle {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+    background: transparent;
+    border: 3px solid #777;
+    border-radius: 50%;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.problem-step-line {
+    width: 2px;
+    height: 50px;
+    margin: 0;
+    background: #777;
+}
+
+.problem-step-form {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 380px;
+    max-width: min(380px, calc(100% - 88px));
+    margin: 0;
+    padding: 0;
+    color: #111;
+    background: transparent;
+    border: 0;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+    transform: translate(-50%, -50%);
+}
+
+.form-step-group {
+    display: none;
+    animation: userActionStepFade 0.35s ease;
+}
+
+.form-step-group.active {
+    display: block;
+}
+
+.form-step-group > label + label {
+    margin-top: 18.8px;
+}
+
+.problem-cleaning-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #333;
+    font-family: "SpotifyMix User Form", Arial, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.problem-cleaning-confirmation input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    margin-top: 1px;
+    accent-color: #1ed760;
+}
+
+@keyframes userActionStepFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .problem-step-form {
+        max-width: min(380px, calc(100% - 80px));
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-tab-body.user-action-form-body {
+        --action-form-center-offset: 10.5px;
+    }
+}
+
+@media (max-width: 572px) {
+    .user-action-form-tab {
+        min-height: calc(100vh - 260px);
+        padding-bottom: 54px;
+    }
+
+    .user-action-form-tab .problem-step-form,
+    .resource-dialog .problem-step-form {
+        position: static;
+        width: min(365px, calc(100% - 24px));
+        max-width: none;
+        margin: 0 auto;
+        padding-bottom: 20px;
+        transform: none;
+    }
+
+    .user-action-form-tab .form-step-group,
+    .resource-dialog .form-step-group {
+        display: block;
+        animation: none;
+    }
+
+    .user-action-form-tab .welcome-text,
+    .resource-dialog .welcome-text {
+        display: none;
+    }
+
+    .user-action-form-tab .problem-name,
+    .resource-dialog .problem-name {
+        width: 300px;
+        max-width: 100%;
+    }
+
+    .user-action-form-tab .problem-submit-btn,
+    .resource-dialog .problem-submit-btn {
+        display: none !important;
+        right: 16px;
+        bottom: 0;
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    .user-action-form-tab .problem-submit-btn.visible,
+    .resource-dialog .problem-submit-btn.visible {
+        display: flex !important;
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .user-action-form-tab .submit-toggle-btn,
+    .resource-dialog .submit-toggle-btn {
+        display: flex;
+        right: 16px;
+        bottom: 0;
+    }
+
+    .user-action-form-tab .submit-toggle-btn.open svg,
+    .resource-dialog .submit-toggle-btn.open svg {
+        transform: rotate(45deg);
+        transition: transform 0.25s ease;
+    }
+
+    .user-action-form-tab .submit-toggle-btn svg,
+    .resource-dialog .submit-toggle-btn svg {
+        transition: transform 0.25s ease;
+    }
+
+    .resource-dialog.resource-dialog {
+        min-height: calc(100vh - 32px);
+        max-height: calc(100vh - 32px);
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .problem-step-tabs {
+        display: none;
+    }
+}

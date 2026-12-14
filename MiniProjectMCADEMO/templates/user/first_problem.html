@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Your First Problem</title>
+    <link rel="stylesheet" href="/lato/font.css">
+    <link rel="stylesheet" href="/static/css/first-problem.css?v=20261214-46">
+</head>
+<body class="first-problem-page">
+    <main class="first-problem-content">        
+        {% if problem %}
+        <div class="first-problem-layout">
+            <article class="first-problem-card">
+                <div class="first-problem-image-wrap">
+                    <img class="first-problem-image" src="/static/media/backgrounds/AI.avif" alt="Problem Image">
+                    <div class="first-problem-upvotes" aria-label="{{ problem_summary.upvotes }} upvotes">
+                        <span class="first-problem-upvotes-count">{{ problem_summary.upvotes }}</span>
+                        <span class="first-problem-upvotes-label">Upvotes</span>
+                    </div>
+                    <div class="first-problem-status-card{% if problem.status|lower == 'work done' %} is-done{% else %} is-pending{% endif %}">
+                        <div class="first-problem-status-value">{{ problem.status }}</div>
+                        <div class="first-problem-status-label">Status</div>
+                    </div>
+                </div>
+                <div class="first-problem-summary">
+                    <div class="first-problem-summary-item">
+                        <div class="first-problem-summary-value summary-underlined-not">{% if problem_summary.priority|lower == "medium" %}Mild Level{% elif problem_summary.priority|lower == "low" %}Lite Level{% else %}{{ problem_summary.priority }} Level{% endif %}</div>
+                        <div class="first-problem-summary-label">Priority</div>
+                    </div>
+                    <div class="first-problem-summary-item">
+                        <div class="first-problem-summary-value summary-underlined first-problem-category-value" title="{{ problem_summary.category }}">{{ problem_summary.category }}</div>
+                        <div class="first-problem-summary-label category-summary-label">Category</div>
+                    </div>
+                    <div class="first-problem-summary-item">
+                        <div class="first-problem-summary-value summary-underlined-not">{{ problem_summary.reported_date }}</div>
+                        <div class="first-problem-summary-label">date</div>
+                    </div>
+                </div>
+                <div class="first-problem-heading">
+                    <span class="first-problem-title" title="{{ problem.title }}">{{ problem.title }}</span>
+                </div>
+                <p class="first-problem-subtitle">{{ problem.subtitle }}</p>
+            </article>
+            <aside class="first-problem-description-card" aria-labelledby="first-problem-description-title">
+                <div style="display: flex; align-items: center; gap: 8px;justify-content: flex-start; margin-bottom: 8px;">
+                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 120 120" style="enable-background:new 0 0 512 512" xml:space="preserve" class="des-svg"><g transform="matrix(1.2000000000000002,0,0,1.2000000000000002,-12.395543670654334,-11.999999999999972)"><path fill="#ffba33" d="M81 110H19a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5h62a5 5 0 0 1 5 5v90a5 5 0 0 1-5 5" opacity="1" data-original="#ffba33" class=""></path><path fill="#e99a00" d="M86 36H14V15a5 5 0 0 1 5-5h62a5 5 0 0 1 5 5z" opacity="1" data-original="#e99a00" class=""></path><g fill="#fff"><path d="M28 51a4 4 0 0 1 4-4h34a4 4 0 0 1 0 8H32a4 4 0 0 1-4-4M28 68a4 4 0 0 1 4-4h20a4 4 0 0 1 0 8H32a4 4 0 0 1-4-4M32 82a4 4 0 0 0 0 8h16a4 4 0 0 0 0-8z" fill="#000000" opacity="1" data-original="#000000" class=""></path></g><path fill="#ff7a00" fill-rule="evenodd" d="M103.089 48.536a5 5 0 0 0-7.07 0l-25.451 25.45a5 5 0 0 0-.995 1.416 3 3 0 0 1-.209.38q-.221.349-.39.742l-4.62 10.839c-1.413 3.314 1.934 6.66 5.248 5.248l10.839-4.62q.219-.094.424-.204.195-.105.406-.185a5 5 0 0 0 1.77-1.144l12.725-12.725 12.725-12.725a5 5 0 0 0 0-7.07z" clip-rule="evenodd" opacity="1" data-original="#ff7a00" class=""></path><path fill="#ce3b3b" d="M96.018 48.536a5 5 0 0 1 7.071 0l5.402 5.401a5 5 0 0 1 0 7.071l-.693.693-4.228 4.228-12.473-12.472z" opacity="1" data-original="#ce3b3b"></path></g></svg>
+                <h2 style="text-align: center;" id="first-problem-description-title">DESCRIPTION</h2>
+                </div>
+                <p class="first-problem-description-text">{{ problem_summary.description }}</p>
+            </aside>
+        </div>
+        {% else %}
+        <p class="first-problem-empty">You have not reported any problems yet.</p>
+        {% endif %}
+    </main>
+</body>
+</html>
