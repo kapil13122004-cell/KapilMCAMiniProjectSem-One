@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/lato/font.css">
+    <link rel="stylesheet" href="/static/css/admin.css?v=admin-problem-steps-20261218-9">
+</head>
+<body>
+    <header class="account-banner">
+        <div class="account-banner-inner">
+            <section class="admin-profile" aria-label="Admin profile">
+                <div class="profile-heading">
+                    <div class="account-crumb">
+                        <span>My Account</span>
+                        <svg viewBox="0 0 10 16" aria-hidden="true">
+                            <path d="m2 2 6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path>
+                        </svg>
+                    </div>
+                    <div class="profile-identity">
+                        <div class="profile-name-row">
+                            <h1 class="admin-name">{{ADMIN_NAME}}</h1>
+                            <button class="edit-profile-button" id="edit-profile" type="button" aria-label="Edit admin details" title="Edit admin details">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="m15 5 4 4M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="banner-tools">
+                <a class="dashboard-logout" href="/admin/logout">
+                    <span>Logout</span>
+                </a>
+                <div class="banner-search" role="search">
+                    <input id="admin-global-search" type="search" placeholder="Search this section..." aria-label="Search current admin section">
+                    <button type="button" aria-label="Search">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8" stroke="White" stroke-width="2"></circle>
+                            <path d="m16 16 5 5" stroke="white" stroke-linecap="round" stroke-width="2"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="dashboard-panel" aria-label="Admin dashboard">
+        {{ADMIN_TABS}}
+        <div class="dashboard-tab-body" data-profile-message="{{PROFILE_MESSAGE}}" data-open-profile-dialog="{{OPEN_PROFILE_DIALOG}}" data-open-resource-dialog="{{OPEN_RESOURCE_DIALOG}}">{{ADMIN_CONTENT}}</div>
+    </main>
+    <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-title">
+        <form class="profile-form" action="/admin/profile" method="post">
+            <input type="hidden" name="form_type" value="admin_profile">
+            <h2 id="profile-title">Edit admin details</h2>
+            <label class="profile-field" for="admin-name-input">
+                Name
+                <input id="admin-name-input" name="name" type="text" value="{{ADMIN_NAME}}" maxlength="120" autocomplete="name" required>
+            </label>
+            <label class="profile-field" for="admin-phone-input">
+                Phone number
+                <input id="admin-phone-input" name="phone_number" type="tel" value="{{ADMIN_PHONE_INPUT}}" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required>
+            </label>
+            <label class="profile-field" for="admin-email-input">
+                Email
+                <input id="admin-email-input" name="email" type="email" value="{{ADMIN_EMAIL}}" maxlength="254" autocomplete="email" required>
+            </label>
+            <div class="profile-actions">
+                <button class="profile-cancel" id="close-profile" type="button">Cancel</button>
+                <button class="profile-save" type="submit">Save changes</button>
+            </div>
+        </form>
+    </dialog>
+    <script src="/static/js/search.js?v=admin-filters-20261217-3" defer></script>
+    <script src="/static/js/issue-status-sync.js?v=problem-workflow-20261217-1" defer></script>
+    <script src="/static/js/admin.js?v=admin-problem-steps-20261218-1" defer></script>
+    <script src="/static/js/dashboard-live-sync.js?v=admin-filters-20261217-2" defer></script>
+</body>
+</html>

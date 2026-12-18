@@ -1,0 +1,48 @@
+{% macro render_problem_workflow(workflow, issue_id, status, allow_confirmation=false) %}
+{% set workflow = workflow or {} %}
+{% set stage = workflow.stage|default("pending") %}
+{% set steps = ["Pending", "Seen by admin", "Cause", "Solution", "Admin Yes / No", "Work Done"] %}
+{% set active_step = {"seen": 2, "solution_provided": 3, "awaiting_confirmation": 4, "resolved": 5, "reopened": 0}.get(stage, 0) %}
+<section class="problem-resolution-panel" aria-label="Problem resolution progress">
+    <h3>Progress</h3>
+    <ol class="problem-progress">
+        {% for step in steps %}
+        <li class="problem-progress-step{% if stage == 'resolved' or loop.index0 < active_step %} is-complete{% elif loop.index0 == active_step %} is-current{% endif %}">
+            <span class="problem-progress-marker" aria-hidden="true">{% if stage == 'resolved' or loop.index0 < active_step %}&#10003;{% else %}{{ loop.index }}{% endif %}</span>
+            <span>{{ step }}</span>
+        </li>
+        {% endfor %}
+    </ol>
+    {% if stage == "reopened" %}
+    <p class="problem-resolution-notice is-reopened">The problem is pending again for admin follow-up.</p>
+    {% endif %}
+    {% if workflow.cause or workflow.proposed_solution or workflow.resolution %}
+    <div class="problem-resolution-details">
+        {% if workflow.cause %}
+        <div><h4>Cause</h4><p>{{ workflow.cause }}</p></div>
+        {% endif %}
+        {% if workflow.proposed_solution %}
+        <div><h4>Proposed solution</h4><p>{{ workflow.proposed_solution }}</p></div>
+        {% endif %}
+        {% if workflow.resolution %}
+        <div><h4>How it was solved</h4><p>{{ workflow.resolution }}</p></div>
+        {% endif %}
+    </div>
+    {% endif %}
+    {% if workflow.reporter_response == "yes" %}
+    <p class="problem-resolution-notice is-confirmed">You confirmed that the problem is solved.</p>
+    {% elif workflow.reporter_response == "no" %}
+    <p class="problem-resolution-notice is-reopened">You said the problem is not solved yet.</p>
+    {% endif %}
+    {% if workflow.admin_confirmation == "yes" %}
+    <p class="problem-resolution-notice is-confirmed">The admin confirmed the problem is solved.</p>
+    {% elif workflow.admin_confirmation == "no" %}
+    <p class="problem-resolution-notice is-reopened">The admin reopened the problem for follow-up.</p>
+    {% endif %}
+    {% if allow_confirmation and status == "Awaiting confirmation" and stage == "awaiting_confirmation" %}
+    <div class="problem-confirmation">
+        <p>The admin is reviewing the completed solution.</p>
+    </div>
+    {% endif %}
+</section>
+{% endmacro %}
